@@ -421,50 +421,6 @@ These experiences led to one central question:
 
 ---
 
-# 🏆 Hackathon Vision
-
-CampusView starts with a simple student problem:
-
-> **“Where do I go?”**
-
-and turns it into a structured campus experience:
-
-```text
-              QUESTION
-                  ↓
-              CAMPUSVIEW
-                  ↓
-        RIGHT INFORMATION
-                  ↓
-           RIGHT PERSON
-                  ↓
-          RIGHT LOCATION
-                  ↓
-               ACTION
-```
-
-### **One Campus. One Clear View.**
-
----
-
-## 📌 Project Status
-
-| Area | Status |
-|---|:---:|
-| Core concept | ✅ |
-| Working web prototype | ✅ |
-| Campus navigation | ✅ |
-| Administrative information | ✅ |
-| Campus updates | ✅ |
-| Service discovery | ✅ |
-| Topic-based assistance | ✅ |
-| Issue reporting | ✅ |
-| Responsive interface | ✅ |
-| GitHub repository | ✅ |
-| Vercel deployment | ✅ |
-
----
-
 ## 👨‍💻 Creator
 
 **CH. MAHESH BABU**  
