@@ -375,7 +375,6 @@ These experiences led to one central question:
 
 **[GitHub Repository](https://github.com/mahi-4u/CampusView)**
 
-> Replace the two placeholders above with the actual Vercel and GitHub links before committing.
 
 ---
 
