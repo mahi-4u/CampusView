@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+<rect width="300" height="300" rx="55" fill="#65152a"/>
+<circle cx="150" cy="150" r="100" fill="none" stroke="#f7efdf" stroke-width="8"/>
+<text x="150" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="74" font-weight="700" fill="#f7efdf">CV</text>
+</svg>

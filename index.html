@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusView | RGUKT RK Valley</title>
+  <link rel="icon" type="image/png" href="assets/campusview-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand" onclick="goHome()">
+    <img class="brand-logo" src="assets/campusview-logo.png" alt="CampusView logo">
+    <div><div class="brand-name">CAMPUSVIEW</div><div class="brand-sub">RGUKT RK VALLEY</div></div>
+  </div>
+  <nav>
+    <button class="nav-btn active" onclick="goHome()">Home</button>
+    <button class="nav-btn" onclick="openAdminDirectory()">Administration</button>
+    <button class="nav-btn" onclick="scrollToId('announcements')">Updates</button>
+    <button class="nav-btn" onclick="scrollToId('explore')">Explore</button>
+  </nav>
+</header>
+
+<main id="app">
+  <section id="homeView" class="view active">
+    <section class="hero">
+      <div class="hero-content">
+        <img class="hero-logo" src="assets/campusview-logo.png" alt="CampusView, RGUKT RK Valley">
+        <span class="eyebrow">CAMPUSVIEW · RGUKT RK VALLEY</span>
+        <h1>One Campus. <br><em>One Clear View.</em></h1>
+        <p>Find the right place. Find the right person. Know what to do next.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" onclick="scrollToId('explore')">Explore Campus View</button>
+          <button class="secondary-btn" onclick="scrollToId('announcements')">Today's Updates</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" aria-labelledby="whyTitle">
+      <h2 id="whyTitle">Why CampusView?</h2>
+      <div class="why-grid"><div class="why-card"><b>WHO?</b><span>Who is responsible?</span></div><div class="why-card"><b>WHAT?</b><span>What are the new updates?</span></div><div class="why-card"><b>WHERE?</b><span>Where should I go</span></div></div>
+      <button class="one-view" onclick="scrollToId('administration')">ONE VIEW <span>↓</span></button>
+    </section>
+
+    <section id="administration" class="section admin-strip">
+      <div class="section-heading compact">
+        <div><span class="eyebrow">CONTACTS</span><h2>Administrative Contacts</h2></div>
+      </div>
+      <div class="admin-grid">
+        <div class="admin-card"><div class="avatar">D</div><div><h3>Director</h3><p><b>Prof. G. Vijaya Prakash</b><br>director@rguktrkv.ac.in<br><a href="tel:08588283603">08588-283603</a></p><button onclick="openMainAdmin()">Director Login</button></div></div>
+        <div class="admin-card"><div class="avatar">AO</div><div><h3>Administrative Officer (I/c)</h3><p><b>Dr. Ratna Kumari Challa</b><br>ao@rguktrkv.ac.in<br><a href="tel:08588283687">08588-283687</a></p><button onclick="openMainAdmin()">AO Login</button></div></div>
+        <div class="admin-card"><div class="avatar">DA</div><div><h3>Dean of Academics</h3><p><b>Dr. S. Mahaboob Jilani</b><br>da@rguktrkv.ac.in<br><a href="tel:08588283683">08588-283683</a></p><button onclick="openContact('Dean of Academics — Dr. S. Mahaboob Jilani','da@rguktrkv.ac.in','08588-283683')">View Contact</button></div></div>
+        <div class="admin-card"><div class="avatar">CoE</div><div><h3>Controller of Examinations</h3><p><b>Dr. Y Arun Kumar Reddy</b><br>coe@rguktrkv.ac.in<br><a href="tel:08588283687">08588-283687</a></p><button onclick="openContact('Controller of Examinations — Dr. Y Arun Kumar Reddy','coe@rguktrkv.ac.in','08588-283687')">View Contact</button></div></div>
+      </div>
+    </section>
+
+    <section id="announcements" class="section">
+      <div class="section-heading">
+        <div><span class="eyebrow">CAMPUS BOARD</span><h2>Today's Announcements</h2></div>
+        <button class="text-btn" onclick="openMainAdmin()">Admin update →</button>
+      </div>
+      <div id="announcementGrid" class="announcement-grid"></div>
+    </section>
+
+    <section id="explore" class="section explore-section">
+      <div class="explore-title">
+        <span class="eyebrow">LIVE CAMPUS DIRECTORY</span>
+        <h2>Explore Campus View</h2>
+        <p>Choose a place or department to see its people, updates, contacts and student services.</p>
+      </div>
+      <div class="hub">
+        <svg class="hub-rays" viewBox="0 0 100 100" aria-hidden="true"><g class="flow"><path class="ray-n" d="M50 36V23"/><path class="ray-w" d="M37 50H27"/><path class="ray-e" d="M63 50H73"/><path class="ray-s" d="M50 68V77"/></g><g><path d="M48 25.5 50 23l2 2.5"/><path d="M29.500 48 27 50l2.500 2"/><path d="M70.500 48 73 50l-2.500 2"/><path d="M48 74.500 50 77l2-2.500"/></g></svg>
+        <button class="hub-node north" onclick="pickPath(this,'departments')"><span data-icon="CSE"></span><b>Engineering Departments</b><small>CSE · ECE · EEE · ME · CE · CHE · MME</small></button>
+        <button class="hub-node west" onclick="pickPath(this,'hostels')"><span data-icon="hostel"></span><b>Hostels</b><small>BH1 · BH2 · GH1 · GH2</small></button>
+        <button class="hub-node east" onclick="pickPath(this,'academic')"><span data-icon="block"></span><b>Academic Blocks</b><small>AB1 · AB2</small></button>
+        <button class="hub-node south" onclick="pickPath(this,'services')"><span data-icon="career"></span><b>Campus Services</b><small>Offices, cells, health & student support</small></button>
+        <div class="hub-student"><svg viewBox="0 0 120 150" role="img" aria-label="A student wondering where to go"><g class="think"><circle cx="86" cy="24" r="21" fill="#fffaf0" stroke="#65152a" stroke-width="2.500"/><text x="86" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="29" font-weight="bold" fill="#65152a">?</text><circle cx="71" cy="48" r="4" fill="#65152a"/></g><path d="M22 148c0-42 15-56 38-56s38 14 38 56z" fill="#65152a"/><path d="M44 95c-6 16-7 34-6 53M76 95c6 16 7 34 6 53" stroke="#b58b4c" stroke-width="6" fill="none"/><circle cx="58" cy="70" r="22" fill="#e8b98a"/><path d="M35 70c-2-34 46-36 46-2-10-2-18-8-22-14-5 9-14 15-24 16z" fill="#3d0b18"/><circle cx="52" cy="72" r="2.500" fill="#3d0b18"/><circle cx="68" cy="72" r="2.500" fill="#3d0b18"/><path d="M55 83h9" stroke="#3d0b18" stroke-width="2" stroke-linecap="round"/></svg><strong>Where do I go?</strong></div>
+      </div>
+    </section>
+
+    <section class="section quiet-report">
+      <div class="report-inline">
+        <div><h2>Need help beyond a section?</h2><p>For a campus-level concern, contact the Director or Administrative Officer. Department and service issues should be sent from their respective sections.</p></div>
+        <div class="help-actions"><button class="secondary-btn" onclick="openMainReport('director')">Director</button><button class="secondary-btn" onclick="openMainReport('ao')">Administrative Officer</button></div>
+      </div>
+    </section>
+  </section>
+
+  <section id="detailView" class="view">
+    <div class="detail-toolbar">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <div id="breadcrumb"></div>
+    </div>
+    <div id="detailContent"></div>
+  </section>
+</main>
+
+<div id="botRoot"></div>
+
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-backdrop" onclick="closeModal()"></div>
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<footer>
+  <div class="footer-brand"><img src="assets/campusview-logo.png" alt=""><div><b>CAMPUSVIEW</b><span>RGUKT RK Valley Campus</span></div></div>
+  <span>Prototype · Information shown for demonstration</span>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
